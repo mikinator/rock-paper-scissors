@@ -1,6 +1,7 @@
 START
 GET play input
-GENERATE random computer choice
+GENERATE random computer choice //done
+DISPLAY computer choice
 COMPARE choices
 DISPLAY results
 END
