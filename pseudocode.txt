@@ -1,0 +1,6 @@
+START
+GET play input
+GENERATE random computer choice
+COMPARE choices
+DISPLAY results
+END
