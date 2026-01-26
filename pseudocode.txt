@@ -1,7 +1,11 @@
 START
-GET play input
+GET play input //done
 GENERATE random computer choice //done
-DISPLAY computer choice
-COMPARE choices
-DISPLAY results
+DISPLAY computer choice // done
+COMPARE choices // done
+DISPLAY results // done
 END
+
+FOR five times
+PLAY round
+END FOR 
