@@ -9,3 +9,15 @@ END
 FOR five times
 PLAY round
 END FOR 
+
+START
+CREATE 3 buttons for rock, paper and scissors
+ADD eventlistener() to each button  that cls playround function
+CREATE anonymous function
+    let humanChoice = "rock"
+    let computerChoice = getComputer(choice)
+    playRound(humanChoice, computerChoice)
+CREATE div
+SET div TO "You: $humanScore - Me: $computerScore"
+REPLACE console methods wsith om methods
+IF(computerScore == 5 || humanScore == 5)

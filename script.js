@@ -20,11 +20,32 @@ function getHumanchoice() {
 
 // Plays a round of the game
 function playRound(humanChoice, computerChoice) {
+    div.textContent = `You: ${humanScore} - Me: ${computerScore}`;
+    updates = document.createElement("div");
+
+    if (computerScore === 5 ||humanScore === 5) {
+        if (humanScore === 5) {
+            let winMessage = document.createElement("div");
+            winMessage.textContent = "congrats you win!";
+            div.appendChild(winMessage);
+            return;
+        }
+        else {
+            let winMessage = document.createElement("div");
+            winMessage.textContent = "sorry you lose!";
+            div.appendChild(winMessage);
+            return; 
+        }
+    }
     humanChoice = humanChoice.toLowerCase();
     displayComputerChoice(computerChoice);
     result = compareChoices(humanChoice, computerChoice);
     incrementScore(result);
-    console.log(result);
+    
+    
+    updates.textContent = result;
+    div.appendChild(updates);
+    body.appendChild(div);
 }
 
 // Determines outcome of a round based on human and computer choices
@@ -56,7 +77,9 @@ function compareChoices(humanChoice, computerChoice) {
 
 // Display computer's choice
 function displayComputerChoice(computerSelection) {
-    console.log("Computer chose: " + computerSelection);
+    comp = document.createElement("div");
+    comp.textContent =("Computer chose: " + computerSelection);
+    div.appendChild(comp);
 }
 
 // Increment winner's score
@@ -69,21 +92,39 @@ function incrementScore(result) {
 }
 
 // Print overall game winner
-function printWinner() {
-    if (humanScore > computerScore)
-        console.log("You win the game");
-    if (computerScore > humanScore)
-        console.log("I win!");
-    else
-        console.log("This game is a tie")
-}
+
 
 // Plays a 5-round game
-function playGame() {
-    for (i = 0; i < 5; i++) {
-        playRound(getHumanchoice(), getComputerChoice());
-    }
-    printWinner();
-}
+// function playGame() {
+//     playRound(getHumanchoice(), getComputerChoice());
+//     printWinner();
+// }
 
-playGame();
+// Create selection buttons
+body = document.querySelector("body");
+rock = document.createElement("button");
+paper = document.createElement("button");
+scissors = document.createElement("button");
+rock.textContent = "Rock";
+paper.textContent = "paper";
+scissors.textContent = "scissors";
+body.append(rock, paper, scissors);
+div = document.createElement("div");
+
+rock.addEventListener("click", () => {
+    let humanChoice = "rock";
+    let computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+});
+
+paper.addEventListener("click", () => {
+    let humanChoice = "paper";
+    let computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+});
+
+scissors.addEventListener("click", () => {
+    let humanChoice = "scissors";
+    let computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+});
